@@ -4,69 +4,37 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>THE FOLIO</title>
-  <style>
-    body {
-      font-family: 'Georgia', serif;
-      background-color: #faf9f6;
-      color: #111111;
-      max-width: 760px;
-      margin: 0 auto;
-      padding: 60px 24px;
-      line-height: 1.7;
-    }
-    header {
-      border-bottom: 1px solid #111111;
-      padding-bottom: 24px;
-      margin-bottom: 48px;
-      text-align: center;
-    }
-    h1 {
-      font-size: 3rem;
-      letter-spacing: 0.12em;
-      margin: 0;
-      font-weight: normal;
-    }
-    .tagline {
-      font-family: -apple-system, sans-serif;
-      font-size: 0.85rem;
-      text-transform: uppercase;
-      letter-spacing: 0.15em;
-      color: #555555;
-      margin-top: 8px;
-    }
-    .essay-preview {
-      border-bottom: 1px solid #e0ded8;
-      padding-bottom: 32px;
-      margin-bottom: 32px;
-    }
-    .essay-meta {
-      font-family: -apple-system, sans-serif;
-      font-size: 0.75rem;
-      text-transform: uppercase;
-      letter-spacing: 0.1em;
-      color: #777777;
-    }
-    h2 {
-      font-size: 1.6rem;
-      margin: 8px 0 12px;
-      font-weight: normal;
-    }
-  </style>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
   <header>
-    <h1>THE FOLIO</h1>
-    <p class="tagline">Essays & Cultural Reflections</p>
+    <h1 class="site-title"><a href="index.html">THE FOLIO</a></h1>
+    <p class="tagline">Essays &amp; Cultural Reflections</p>
+    <nav>
+      <a href="index.html">Essays</a>
+      <a href="about.html">About</a>
+      <a href="#subscribe">Subscribe</a>
+    </nav>
   </header>
 
   <main>
     <article class="essay-preview">
       <div class="essay-meta">Issue 01 • Essay</div>
-      <h2>Your First Essay Title Goes Here</h2>
-      <p>A short introduction or excerpt from your essay to draw readers in...</p>
+      <h2><a href="essay-01.html">Your First Essay Title Goes Here</a></h2>
+      <p>A short introduction or excerpt from your essay to draw readers in before they click to read the full piece...</p>
+      <a class="read-more" href="essay-01.html">Read Essay →</a>
     </article>
   </main>
+
+  <section id="subscribe" class="subscribe-box">
+    <h3>Join the Dispatch</h3>
+    <p>Receive new essays straight to your inbox. No spam, ever.</p>
+    <form action="https://buttondown.com/api/emails/embed-subscribe/YOUR-USERNAME" method="post" target="_blank" class="subscribe-form">
+      <input type="email" name="email" placeholder="Enter your email address" required>
+      <input type="submit" value="Subscribe">
+    </form>
+  </section>
 
 </body>
 </html>
