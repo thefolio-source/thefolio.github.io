@@ -3,261 +3,358 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>THE FOLIO — Essays & Cultural Criticism</title>
+  <title>THE FOLIO — Anime as Literature</title>
   <link rel="preconnect" href="https://googleapis.com">
   <link rel="preconnect" href="https://gstatic.com" crossorigin>
   <link href="https://googleapis.com" rel="stylesheet">
   <style>
     :root {
-      --bg: #faf9f6;
-      --text: #111111;
-      --muted: #5a5854;
-      --border: #111111;
-      --light-border: #dcd9d0;
+      --bg: #f6f4ef;
+      --ink: #0f0f0f;
+      --muted: #5c5953;
+      --accent: #8b261d;
+      --border: #0f0f0f;
+      --subtle: #d8d4ca;
     }
+
     * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
     body {
       background-color: var(--bg);
-      color: var(--text);
+      color: var(--ink);
       font-family: 'Cormorant Garamond', Georgia, serif;
       line-height: 1.65;
-      padding: 0 24px;
+      overflow-x: hidden;
     }
-    .container { max-width: 1080px; margin: 0 auto; }
 
-    /* Navigation & Masthead */
+    /* Editorial Top Ticker */
+    .ticker-wrap {
+      width: 100%;
+      background: var(--ink);
+      color: var(--bg);
+      overflow: hidden;
+      padding: 10px 0;
+      font-family: 'Space Mono', monospace;
+      font-size: 0.7rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      border-bottom: 1px solid var(--border);
+    }
+    .ticker {
+      display: inline-block;
+      white-space: nowrap;
+      animation: marquee 30s linear infinite;
+    }
+    .ticker span { margin: 0 24px; }
+    .ticker .dot { color: #c9a87c; }
+    @keyframes marquee {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    .container { max-width: 1160px; margin: 0 auto; padding: 0 28px; }
+
+    /* Navigation */
     nav {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 20px 0;
-      border-bottom: 1px solid var(--light-border);
-      font-family: 'Inter', sans-serif;
-      font-size: 0.75rem;
+      padding: 22px 0;
+      border-bottom: 1px solid var(--subtle);
+      font-family: 'Space Mono', monospace;
+      font-size: 0.72rem;
       text-transform: uppercase;
-      letter-spacing: 0.14em;
+      letter-spacing: 0.12em;
     }
-    nav a { color: var(--text); text-decoration: none; margin-left: 24px; }
+    nav .vol { display: flex; align-items: center; gap: 10px; }
+    nav .status-dot {
+      width: 7px; height: 7px; border-radius: 50%;
+      background: var(--accent); display: inline-block;
+    }
+    nav a {
+      color: var(--ink);
+      text-decoration: none;
+      margin-left: 28px;
+      transition: color 0.2s ease;
+    }
     nav a:first-child { margin-left: 0; }
-    nav a:hover { text-decoration: underline; }
+    nav a:hover { color: var(--accent); }
 
+    /* Masthead */
     header.masthead {
-      text-align: center;
-      padding: 48px 0 40px;
+      padding: 56px 0 44px;
+      border-bottom: 2px solid var(--border);
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: end;
+      gap: 20px;
+    }
+    .masthead-side {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+    .masthead-side.right { text-align: right; }
+    .masthead-center { text-align: center; }
+    .masthead-center h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(3.4rem, 8vw, 6.4rem);
+      font-weight: 400;
+      letter-spacing: 0.14em;
+      line-height: 0.92;
+      text-transform: uppercase;
+    }
+    .masthead-center .sub {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 1.35rem;
+      color: var(--accent);
+      margin-top: 12px;
+    }
+
+    /* Asymmetric Cover Story */
+    .cover-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
       border-bottom: 2px solid var(--border);
     }
-    header.masthead h1 {
-      font-size: clamp(3rem, 7vw, 5.2rem);
-      font-weight: 400;
-      letter-spacing: 0.16em;
-      line-height: 1;
+    .cover-art {
+      padding: 48px 48px 48px 0;
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
     }
-    header.masthead p {
-      font-family: 'Inter', sans-serif;
-      font-size: 0.78rem;
+    .art-frame {
+      width: 100%;
+      aspect-ratio: 16 / 11;
+      background: #141414;
+      color: var(--bg);
+      border: 1px solid var(--border);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 36px;
+      text-align: center;
+      overflow: hidden;
+    }
+    .art-frame::before {
+      content: "";
+      position: absolute;
+      inset: 12px;
+      border: 1px solid rgba(246, 244, 239, 0.25);
+      pointer-events: none;
+    }
+    .art-frame .roman {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.7rem;
+      letter-spacing: 0.25em;
+      color: #c9a87c;
+      margin-bottom: 14px;
+    }
+    .art-frame .quote {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: clamp(1.5rem, 2.5vw, 2.1rem);
+      max-width: 440px;
+      line-height: 1.35;
+    }
+    .art-caption {
+      display: flex;
+      justify-content: space-between;
+      font-family: 'Space Mono', monospace;
+      font-size: 0.68rem;
       text-transform: uppercase;
-      letter-spacing: 0.2em;
+      letter-spacing: 0.1em;
       color: var(--muted);
       margin-top: 14px;
     }
 
-    /* Featured Cover Story */
-    .featured {
+    .cover-text {
+      padding: 48px 0 48px 48px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .tag {
+      display: inline-block;
+      font-family: 'Space Mono', monospace;
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--accent);
+      margin-bottom: 18px;
+    }
+    .cover-text h2 {
+      font-size: clamp(2.2rem, 3.6vw, 3.1rem);
+      font-weight: 400;
+      line-height: 1.08;
+      margin-bottom: 20px;
+    }
+    .cover-text h2 a { color: var(--ink); text-decoration: none; }
+    .cover-text h2 a:hover { font-style: italic; }
+    .cover-text p {
+      font-size: 1.25rem;
+      color: #262523;
+      margin-bottom: 32px;
+    }
+    .btn-editorial {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-family: 'Space Mono', monospace;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--bg);
+      background: var(--ink);
+      padding: 14px 24px;
+      text-decoration: none;
+      width: fit-content;
+      transition: background 0.2s ease, transform 0.2s ease;
+    }
+    .btn-editorial:hover {
+      background: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    /* Curator Manifesto Strip */
+    .manifesto-strip {
       display: grid;
-      grid-template-columns: 1.2fr 1fr;
-      gap: 40px;
-      padding: 48px 0;
+      grid-template-columns: 220px 1fr;
+      gap: 32px;
+      padding: 36px 0;
       border-bottom: 1px solid var(--border);
       align-items: center;
     }
-    .featured-image {
-      width: 100%;
-      aspect-ratio: 4 / 3;
-      background-color: #eae6dd;
-      border: 1px solid var(--border);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-family: 'Inter', sans-serif;
-      font-size: 0.75rem;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--muted);
-      overflow: hidden;
-    }
-    .featured-image img { width: 100%; height: 100%; object-fit: cover; }
-    .meta {
-      font-family: 'Inter', sans-serif;
+    .manifesto-label {
+      font-family: 'Space Mono', monospace;
       font-size: 0.72rem;
       text-transform: uppercase;
       letter-spacing: 0.14em;
-      color: var(--muted);
-      margin-bottom: 12px;
+      color: var(--accent);
     }
-    .featured h2 {
-      font-size: clamp(2rem, 3.5vw, 2.8rem);
-      font-weight: 400;
-      line-height: 1.15;
-      margin-bottom: 16px;
-    }
-    .featured h2 a, .card h3 a { color: var(--text); text-decoration: none; }
-    .featured h2 a:hover, .card h3 a:hover { text-decoration: underline; }
-    .excerpt { font-size: 1.2rem; color: #2b2a28; margin-bottom: 24px; }
-    .read-btn {
-      display: inline-block;
-      font-family: 'Inter', sans-serif;
-      font-size: 0.75rem;
-      text-transform: uppercase;
-      letter-spacing: 0.14em;
-      color: var(--text);
-      text-decoration: none;
-      border-bottom: 1px solid var(--text);
-      padding-bottom: 4px;
+    .manifesto-quote {
+      font-size: 1.55rem;
+      font-style: italic;
+      line-height: 1.45;
     }
 
-    /* 2-Column Editorial Grid */
-    .section-label {
-      font-family: 'Inter', sans-serif;
-      font-size: 0.75rem;
-      text-transform: uppercase;
-      letter-spacing: 0.16em;
-      padding: 24px 0 16px;
-      border-bottom: 1px solid var(--light-border);
-    }
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 40px;
-      padding: 36px 0 56px;
-      border-bottom: 2px solid var(--border);
-    }
-    .card {
-      border-right: 1px solid var(--light-border);
-      padding-right: 40px;
-    }
-    .card:nth-child(2n) { border-right: none; padding-right: 0; }
-    .card h3 {
-      font-size: 1.75rem;
-      font-weight: 400;
-      line-height: 1.2;
-      margin-bottom: 12px;
-    }
-    .card p { font-size: 1.12rem; color: #2b2a28; margin-bottom: 18px; }
-
-    /* Newsletter Section */
-    .subscribe {
-      padding: 64px 0;
-      text-align: center;
-      max-width: 580px;
-      margin: 0 auto;
-    }
-    .subscribe h2 { font-size: 2.2rem; font-weight: 400; margin-bottom: 10px; }
-    .subscribe p { font-size: 1.15rem; color: var(--muted); margin-bottom: 24px; }
-    .subscribe form { display: flex; gap: 10px; }
-    .subscribe input[type="email"] {
-      flex: 1;
-      padding: 12px 16px;
-      border: 1px solid var(--border);
-      background: #ffffff;
-      font-family: 'Inter', sans-serif;
-      font-size: 0.85rem;
-    }
-    .subscribe input[type="submit"] {
-      padding: 12px 24px;
-      border: 1px solid var(--border);
-      background: var(--border);
-      color: var(--bg);
-      font-family: 'Inter', sans-serif;
-      font-size: 0.75rem;
-      text-transform: uppercase;
-      letter-spacing: 0.14em;
-      cursor: pointer;
-    }
-
-    footer {
-      border-top: 1px solid var(--light-border);
-      padding: 28px 0 48px;
+    /* 3-Column Index Grid */
+    .section-bar {
       display: flex;
       justify-content: space-between;
-      font-family: 'Inter', sans-serif;
+      align-items: center;
+      padding: 22px 0;
+      border-bottom: 1px solid var(--subtle);
+      font-family: 'Space Mono', monospace;
       font-size: 0.72rem;
       text-transform: uppercase;
-      letter-spacing: 0.12em;
+      letter-spacing: 0.14em;
+    }
+    .index-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border-bottom: 2px solid var(--border);
+    }
+    .index-card {
+      padding: 36px 32px;
+      border-right: 1px solid var(--subtle);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: background 0.25s ease;
+    }
+    .index-card:first-child { padding-left: 0; }
+    .index-card:last-child { border-right: none; padding-right: 0; }
+    .index-card:hover { background: rgba(15, 15, 15, 0.025); }
+    .issue-num {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.7rem;
       color: var(--muted);
+      margin-bottom: 14px;
     }
-
-    @media (max-width: 768px) {
-      .featured, .grid { grid-template-columns: 1fr; }
-      .card { border-right: none; padding-right: 0; border-bottom: 1px solid var(--light-border); padding-bottom: 32px; }
-      .subscribe form { flex-direction: column; }
+    .index-card h3 {
+      font-size: 1.75rem;
+      font-weight: 400;
+      line-height: 1.18;
+      margin-bottom: 14px;
     }
-  </style>
-</head>
-<body>
-  <div class="container">
-    <nav>
-      <div><a href="index.html">Volume I • 2026</a></div>
-      <div>
-        <a href="index.html">Essays</a>
-        <a href="about.html">About</a>
-        <a href="#subscribe">Subscribe</a>
-      </div>
-    </nav>
+    .index-card h3 a { color: var(--ink); text-decoration: none; }
+    .index-card h3 a:hover { color: var(--accent); }
+    .index-card p { font-size: 1.12rem; color: #33312e; margin-bottom: 24px; }
+    .card-link {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--ink);
+      text-decoration: none;
+      border-bottom: 1px solid var(--ink);
+      padding-bottom: 3px;
+      width: fit-content;
+    }
+    .card-link:hover { color: var(--accent); border-color: var(--accent); }
 
-    <header class="masthead">
-      <h1>THE FOLIO</h1>
-      <p>Anime as Literature • Essays & Cultural Criticism</p>
-    </header>
-
-    <!-- Featured Cover Essay -->
-    <section class="featured">
-      <div class="featured-image">
-        <!-- To add an image later, replace this text with: <img src="your-image.jpg" alt="Cover"> -->
-        Cover Artwork • Issue 01
-      </div>
-      <div>
-        <div class="meta">Cover Story • Issue 01</div>
-        <h2><a href="essay-01.html">Why Animation Belongs on the Literary Shelf</a></h2>
-        <p class="excerpt">Just as le Nouveau Roman reshaped twentieth-century fiction, today’s finest animated works demand to be read with the rigor, patience, and reverence of classic literature.</p>
-        <a href="essay-01.html" class="read-btn">Read the Essay →</a>
-      </div>
-    </section>
-
-    <!-- Archive / Upcoming Grid -->
-    <div class="section-label">The Twelve-Month Study</div>
-    <section class="grid">
-      <article class="card">
-        <div class="meta">Issue 01 • January</div>
-        <h3><a href="essay-01.html">Opening Frames: Architecture of a World</a></h3>
-        <p>Examining how visual pacing, silence, and composition establish narrative voice before a single line of dialogue is spoken.</p>
-        <a href="essay-01.html" class="read-btn">Read →</a>
-      </article>
-
-      <article class="card">
-        <div class="meta">Issue 02 • Coming Next</div>
-        <h3><a href="#subscribe">The Poetics of Memory & Time</a></h3>
-        <p>How recurring motifs and non-linear structure mirror the psychological depth of modernist novels. Subscribe to receive this issue first.</p>
-        <a href="#subscribe" class="read-btn">Notify Me →</a>
-      </article>
-    </section>
-
-    <!-- Newsletter Signup -->
-    <section id="subscribe" class="subscribe">
-      <h2>Marginalia by THE FOLIO</h2>
-      <p>One selected anime, twelve monthly essays. Join our reading list for slow, thoughtful cultural criticism delivered straight to your inbox.</p>
-      <!-- Replace YOUR-BUTTONDOWN-USERNAME below with your actual Buttondown username -->
-      <form action="https://buttondown.com" method="post">
-        <input type="email" name="email" placeholder="Enter your email address" required>
-        <input type="hidden" value="1" name="embed">
-        <input type="submit" value="Subscribe">
-      </form>
-    </section>
-
-    <footer>
-      <span>© 2026 THE FOLIO</span>
-      <span>Folio Press Team</span>
-    </footer>
-  </div>
-</body>
-</html>
+    /* Dark Editorial Newsletter Box */
+    .newsletter-band {
+      background: var(--ink);
+      color: var(--bg);
+      margin: 64px 0;
+      padding: 64px 48px;
+      display: grid;
+      grid-template-columns: 1.1fr 1fr;
+      gap: 48px;
+      align-items: center;
+    }
+    .newsletter-band .kicker {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      color: #c9a87c;
+      margin-bottom: 12px;
+    }
+    .newsletter-band h2 {
+      font-size: clamp(2.2rem, 3.5vw, 3rem);
+      font-weight: 400;
+      line-height: 1.1;
+      margin-bottom: 14px;
+    }
+    .newsletter-band p {
+      font-size: 1.18rem;
+      color: #d6d3cb;
+    }
+    .newsletter-form {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .newsletter-form input[type="email"] {
+      padding: 15px 18px;
+      background: transparent;
+      border: 1px solid rgba(246, 244, 239, 0.45);
+      color: var(--bg);
+      font-family: 'Space Mono', monospace;
+      font-size: 0.8rem;
+    }
+    .newsletter-form input[type="email"]::placeholder { color: #9c988f; }
+    .newsletter-form input[type="submit"] {
+      padding: 15px 24px;
+      background: var(--bg);
+      color: var(--ink);
+      border: none;
+      font-family: 'Space Mono', monospace;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      cursor: pointer;
 
