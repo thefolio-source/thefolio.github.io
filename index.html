@@ -3,39 +3,261 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>THE FOLIO</title>
-  <link rel="stylesheet" href="style.css">
+  <title>THE FOLIO — Essays & Cultural Criticism</title>
+  <link rel="preconnect" href="https://googleapis.com">
+  <link rel="preconnect" href="https://gstatic.com" crossorigin>
+  <link href="https://googleapis.com" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #faf9f6;
+      --text: #111111;
+      --muted: #5a5854;
+      --border: #111111;
+      --light-border: #dcd9d0;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      line-height: 1.65;
+      padding: 0 24px;
+    }
+    .container { max-width: 1080px; margin: 0 auto; }
+
+    /* Navigation & Masthead */
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 0;
+      border-bottom: 1px solid var(--light-border);
+      font-family: 'Inter', sans-serif;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+    }
+    nav a { color: var(--text); text-decoration: none; margin-left: 24px; }
+    nav a:first-child { margin-left: 0; }
+    nav a:hover { text-decoration: underline; }
+
+    header.masthead {
+      text-align: center;
+      padding: 48px 0 40px;
+      border-bottom: 2px solid var(--border);
+    }
+    header.masthead h1 {
+      font-size: clamp(3rem, 7vw, 5.2rem);
+      font-weight: 400;
+      letter-spacing: 0.16em;
+      line-height: 1;
+    }
+    header.masthead p {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      color: var(--muted);
+      margin-top: 14px;
+    }
+
+    /* Featured Cover Story */
+    .featured {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 40px;
+      padding: 48px 0;
+      border-bottom: 1px solid var(--border);
+      align-items: center;
+    }
+    .featured-image {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      background-color: #eae6dd;
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.75rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+      overflow: hidden;
+    }
+    .featured-image img { width: 100%; height: 100%; object-fit: cover; }
+    .meta {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+    .featured h2 {
+      font-size: clamp(2rem, 3.5vw, 2.8rem);
+      font-weight: 400;
+      line-height: 1.15;
+      margin-bottom: 16px;
+    }
+    .featured h2 a, .card h3 a { color: var(--text); text-decoration: none; }
+    .featured h2 a:hover, .card h3 a:hover { text-decoration: underline; }
+    .excerpt { font-size: 1.2rem; color: #2b2a28; margin-bottom: 24px; }
+    .read-btn {
+      display: inline-block;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--text);
+      text-decoration: none;
+      border-bottom: 1px solid var(--text);
+      padding-bottom: 4px;
+    }
+
+    /* 2-Column Editorial Grid */
+    .section-label {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      padding: 24px 0 16px;
+      border-bottom: 1px solid var(--light-border);
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 40px;
+      padding: 36px 0 56px;
+      border-bottom: 2px solid var(--border);
+    }
+    .card {
+      border-right: 1px solid var(--light-border);
+      padding-right: 40px;
+    }
+    .card:nth-child(2n) { border-right: none; padding-right: 0; }
+    .card h3 {
+      font-size: 1.75rem;
+      font-weight: 400;
+      line-height: 1.2;
+      margin-bottom: 12px;
+    }
+    .card p { font-size: 1.12rem; color: #2b2a28; margin-bottom: 18px; }
+
+    /* Newsletter Section */
+    .subscribe {
+      padding: 64px 0;
+      text-align: center;
+      max-width: 580px;
+      margin: 0 auto;
+    }
+    .subscribe h2 { font-size: 2.2rem; font-weight: 400; margin-bottom: 10px; }
+    .subscribe p { font-size: 1.15rem; color: var(--muted); margin-bottom: 24px; }
+    .subscribe form { display: flex; gap: 10px; }
+    .subscribe input[type="email"] {
+      flex: 1;
+      padding: 12px 16px;
+      border: 1px solid var(--border);
+      background: #ffffff;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.85rem;
+    }
+    .subscribe input[type="submit"] {
+      padding: 12px 24px;
+      border: 1px solid var(--border);
+      background: var(--border);
+      color: var(--bg);
+      font-family: 'Inter', sans-serif;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      cursor: pointer;
+    }
+
+    footer {
+      border-top: 1px solid var(--light-border);
+      padding: 28px 0 48px;
+      display: flex;
+      justify-content: space-between;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--muted);
+    }
+
+    @media (max-width: 768px) {
+      .featured, .grid { grid-template-columns: 1fr; }
+      .card { border-right: none; padding-right: 0; border-bottom: 1px solid var(--light-border); padding-bottom: 32px; }
+      .subscribe form { flex-direction: column; }
+    }
+  </style>
 </head>
 <body>
-
-  <header>
-    <h1 class="site-title"><a href="index.html">THE FOLIO</a></h1>
-    <p class="tagline">Essays &amp; Cultural Reflections</p>
+  <div class="container">
     <nav>
-      <a href="index.html">Essays</a>
-      <a href="about.html">About</a>
-      <a href="#subscribe">Subscribe</a>
+      <div><a href="index.html">Volume I • 2026</a></div>
+      <div>
+        <a href="index.html">Essays</a>
+        <a href="about.html">About</a>
+        <a href="#subscribe">Subscribe</a>
+      </div>
     </nav>
-  </header>
 
-  <main>
-    <article class="essay-preview">
-      <div class="essay-meta">Issue 01 • Essay</div>
-      <h2><a href="essay-01.html">Your First Essay Title Goes Here</a></h2>
-      <p>A short introduction or excerpt from your essay to draw readers in before they click to read the full piece...</p>
-      <a class="read-more" href="essay-01.html">Read Essay →</a>
-    </article>
-  </main>
+    <header class="masthead">
+      <h1>THE FOLIO</h1>
+      <p>Anime as Literature • Essays & Cultural Criticism</p>
+    </header>
 
-  <section id="subscribe" class="subscribe-box">
-    <h3>Join the Dispatch</h3>
-    <p>Receive new essays straight to your inbox. No spam, ever.</p>
-    <form action="https://buttondown.com/api/emails/embed-subscribe/YOUR-USERNAME" method="post" target="_blank" class="subscribe-form">
-      <input type="email" name="email" placeholder="Enter your email address" required>
-      <input type="submit" value="Subscribe">
-    </form>
-  </section>
+    <!-- Featured Cover Essay -->
+    <section class="featured">
+      <div class="featured-image">
+        <!-- To add an image later, replace this text with: <img src="your-image.jpg" alt="Cover"> -->
+        Cover Artwork • Issue 01
+      </div>
+      <div>
+        <div class="meta">Cover Story • Issue 01</div>
+        <h2><a href="essay-01.html">Why Animation Belongs on the Literary Shelf</a></h2>
+        <p class="excerpt">Just as le Nouveau Roman reshaped twentieth-century fiction, today’s finest animated works demand to be read with the rigor, patience, and reverence of classic literature.</p>
+        <a href="essay-01.html" class="read-btn">Read the Essay →</a>
+      </div>
+    </section>
 
+    <!-- Archive / Upcoming Grid -->
+    <div class="section-label">The Twelve-Month Study</div>
+    <section class="grid">
+      <article class="card">
+        <div class="meta">Issue 01 • January</div>
+        <h3><a href="essay-01.html">Opening Frames: Architecture of a World</a></h3>
+        <p>Examining how visual pacing, silence, and composition establish narrative voice before a single line of dialogue is spoken.</p>
+        <a href="essay-01.html" class="read-btn">Read →</a>
+      </article>
+
+      <article class="card">
+        <div class="meta">Issue 02 • Coming Next</div>
+        <h3><a href="#subscribe">The Poetics of Memory & Time</a></h3>
+        <p>How recurring motifs and non-linear structure mirror the psychological depth of modernist novels. Subscribe to receive this issue first.</p>
+        <a href="#subscribe" class="read-btn">Notify Me →</a>
+      </article>
+    </section>
+
+    <!-- Newsletter Signup -->
+    <section id="subscribe" class="subscribe">
+      <h2>Marginalia by THE FOLIO</h2>
+      <p>One selected anime, twelve monthly essays. Join our reading list for slow, thoughtful cultural criticism delivered straight to your inbox.</p>
+      <!-- Replace YOUR-BUTTONDOWN-USERNAME below with your actual Buttondown username -->
+      <form action="https://buttondown.com" method="post">
+        <input type="email" name="email" placeholder="Enter your email address" required>
+        <input type="hidden" value="1" name="embed">
+        <input type="submit" value="Subscribe">
+      </form>
+    </section>
+
+    <footer>
+      <span>© 2026 THE FOLIO</span>
+      <span>Folio Press Team</span>
+    </footer>
+  </div>
 </body>
 </html>
 
