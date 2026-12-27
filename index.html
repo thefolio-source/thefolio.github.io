@@ -3,34 +3,28 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>THE FOLIO — A New Vision of Art</title>
+  <title>About — THE FOLIO</title>
   <link rel="preconnect" href="https://googleapis.com">
   <link rel="preconnect" href="https://gstatic.com" crossorigin>
   <link href="https://googleapis.com" rel="stylesheet">
   <style>
     :root {
-      --yellow: #F5EFC6;     /* Transparent Yellow */
-      --red: #4D0E12;        /* Sceptre Red */
-      --blue: #A5BCD6;       /* Cerulean Blue */
-      --soil: #4A2E27;       /* Potting Soil */
-      --java: #231815;       /* Java Brown */
+      --yellow: #F5EFC6;
+      --red: #4D0E12;
+      --blue: #A5BCD6;
+      --soil: #4A2E27;
+      --java: #231815;
     }
-
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
-
     body {
       background-color: var(--yellow);
       color: var(--java);
       font-family: 'Cormorant Garamond', Georgia, serif;
-      line-height: 1.65;
-      -webkit-font-smoothing: antialiased;
+      line-height: 1.85;
     }
-
-    /* Top Navigation */
     .top-bar {
       border-bottom: 1px solid var(--java);
-      padding: 16px 36px;
+      padding: 16px 40px;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -40,91 +34,76 @@
       text-transform: uppercase;
       letter-spacing: 0.14em;
     }
-    .top-bar a {
-      color: var(--java);
-      text-decoration: none;
-      margin-left: 28px;
-      transition: color 0.2s ease;
-    }
+    .top-bar a { color: var(--java); text-decoration: none; margin-left: 28px; }
     .top-bar a:first-child { margin-left: 0; }
     .top-bar a:hover { color: var(--red); }
 
-    /* Masthead */
-    header.masthead {
-      text-align: center;
-      padding: 60px 24px 48px;
-      border-bottom: 1px solid var(--java);
+    main {
+      max-width: 740px;
+      margin: 0 auto;
+      padding: 64px 24px 96px;
     }
-    header.masthead h1 {
-      font-size: clamp(3.6rem, 8.5vw, 6.8rem);
-      font-weight: 400;
-      letter-spacing: 0.12em;
-      line-height: 0.95;
-      color: var(--java);
-    }
-    header.masthead .tagline {
+    .meta {
       font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 0.76rem;
-      font-weight: 500;
+      font-size: 0.72rem;
+      font-weight: 600;
       text-transform: uppercase;
-      letter-spacing: 0.22em;
-      color: var(--soil);
-      margin-top: 18px;
-    }
-
-    /* Hero Split */
-    .hero {
-      display: grid;
-      grid-template-columns: 1.2fr 1fr;
-      border-bottom: 1px solid var(--java);
-    }
-    .hero-visual {
-      padding: 44px;
-      border-right: 1px solid var(--java);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
-    .plate-box {
-      width: 100%;
-      aspect-ratio: 4 / 3;
-      background-color: var(--red);
-      color: var(--yellow);
-      border: 1px solid var(--java);
-      padding: 40px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
-    .plate-top {
-      display: flex;
-      justify-content: space-between;
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 0.68rem;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      color: var(--blue);
-    }
-    .plate-quote {
-      font-size: clamp(1.65rem, 2.5vw, 2.3rem);
-      font-style: italic;
-      line-height: 1.32;
-    }
-    .plate-footer {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 0.68rem;
       letter-spacing: 0.16em;
+      color: var(--red);
+      margin-bottom: 16px;
+    }
+    h1 {
+      font-size: clamp(2.6rem, 5vw, 3.8rem);
+      font-weight: 400;
+      border-bottom: 1px solid var(--java);
+      padding-bottom: 24px;
+      margin-bottom: 36px;
+    }
+    p { font-size: 1.35rem; margin-bottom: 26px; }
+    .callout {
+      background-color: var(--blue);
+      border: 1px solid var(--java);
+      padding: 28px 32px;
+      margin: 36px 0;
+      font-size: 1.3rem;
+    }
+    .signature {
+      margin-top: 44px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 600;
       text-transform: uppercase;
-      opacity: 0.85;
+      letter-spacing: 0.16em;
+      color: var(--red);
     }
+  </style>
+</head>
+<body>
+  <nav class="top-bar">
+    <div><a href="index.html">← THE FOLIO</a></div>
+    <div>
+      <a href="index.html#volumes">Volumes Archive</a>
+      <a href="about.html">About</a>
+    </div>
+  </nav>
 
-    .hero-content {
-      padding: 56px 48px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
-    .category-pill {
+  <main>
+    <div class="meta">Editorial Manifesto</div>
+    <h1>About THE FOLIO</h1>
+
+    <p>In this new era, teenagers, young adults, and adults alike are drawn to a powerful new form of art: anime.</p>
+
+    <p>At THE FOLIO, our mission is to treat this medium with the depth, patience, and seriousness of literature—because even <em>le Nouveau Roman</em> and the great classics needed early believers who recognized their artistic weight before they reshaped the world.</p>
+
+    <div class="callout">
+      <strong>Our Annual Method:</strong> Each year, we select a single anime—beginning with Volume I: <em>Vinland Saga</em> (2027)—and analyze it together across twelve monthly issues, aiming to leave every reader more cultivated, informed, and inspired.
+    </div>
+
+    <div class="signature">— Folio Press Team</div>
+  </main>
+</body>
+</html>
+
       font-family: 'Plus Jakarta Sans', sans-serif;
       font-size: 0.7rem;
       font-weight: 600;
